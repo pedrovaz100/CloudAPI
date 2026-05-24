@@ -37,14 +37,17 @@ public class InteracaoIAService {
         return toResponse(interacaoIARepository.save(interacao));
     }
 
+    @Transactional(readOnly = true)
     public Page<InteracaoIAResponse> listar(Pageable pageable) {
         return interacaoIARepository.findAll(pageable).map(this::toResponse);
     }
 
+    @Transactional(readOnly = true)
     public InteracaoIAResponse buscarPorId(Long id) {
         return toResponse(findById(id));
     }
 
+    @Transactional(readOnly = true)
     public List<InteracaoIAResponse> listarPorPet(Long petId) {
         petService.findById(petId);
         return interacaoIARepository.findByPetIdOrderByDataHoraDesc(petId)

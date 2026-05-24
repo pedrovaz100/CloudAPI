@@ -33,7 +33,7 @@ public class Consulta {
     @Enumerated(EnumType.STRING)
     private StatusConsulta status;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 4000)
     private String observacoes;
 
     @ManyToOne(fetch = FetchType.LAZY)

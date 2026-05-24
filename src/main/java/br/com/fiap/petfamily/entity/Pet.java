@@ -33,7 +33,7 @@ public class Pet {
 
     private Double peso;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 4000)
     private String observacoesSaude;
 
     @ManyToOne(fetch = FetchType.LAZY)

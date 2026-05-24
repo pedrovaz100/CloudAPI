@@ -43,6 +43,7 @@ public class LembreteService {
         return toResponse(lembreteRepository.save(lembrete));
     }
 
+    @Transactional(readOnly = true)
     public Page<LembreteResponse> listar(StatusLembrete status, Pageable pageable) {
         if (status != null) {
             return lembreteRepository.findByStatus(status, pageable).map(this::toResponse);
@@ -50,10 +51,12 @@ public class LembreteService {
         return lembreteRepository.findAll(pageable).map(this::toResponse);
     }
 
+    @Transactional(readOnly = true)
     public LembreteResponse buscarPorId(Long id) {
         return toResponse(findById(id));
     }
 
+    @Transactional(readOnly = true)
     public List<LembreteResponse> listarPendentesPorPet(Long petId) {
         petService.findById(petId);
         return lembreteRepository.findByPetIdAndStatus(petId, StatusLembrete.PENDENTE)

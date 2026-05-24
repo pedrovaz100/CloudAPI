@@ -42,6 +42,7 @@ public class ConsultaService {
         return toResponse(consultaRepository.save(consulta));
     }
 
+    @Transactional(readOnly = true)
     public Page<ConsultaResponse> listar(StatusConsulta status, Pageable pageable) {
         if (status != null) {
             return consultaRepository.findByStatus(status, pageable).map(this::toResponse);
@@ -49,10 +50,12 @@ public class ConsultaService {
         return consultaRepository.findAll(pageable).map(this::toResponse);
     }
 
+    @Transactional(readOnly = true)
     public ConsultaResponse buscarPorId(Long id) {
         return toResponse(findById(id));
     }
 
+    @Transactional(readOnly = true)
     public Page<ConsultaResponse> listarFuturas(Pageable pageable) {
         return consultaRepository.findConsultasFuturas(LocalDate.now(), pageable).map(this::toResponse);
     }

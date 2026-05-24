@@ -35,7 +35,6 @@ public class DataInitializer {
 
             log.info("==> Carregando dados iniciais para testes...");
 
-            // Tutores
             Tutor pedro = tutorRepo.save(Tutor.builder()
                     .nome("Pedro Vaz")
                     .email("pedro@petfamily.com")
@@ -60,7 +59,6 @@ public class DataInitializer {
                     .telefone("(11) 99999-0004")
                     .build());
 
-            // Pets
             Pet thor = petRepo.save(Pet.builder()
                     .nome("Thor")
                     .especie("Cachorro")
@@ -111,7 +109,6 @@ public class DataInitializer {
                     .tutor(pedro)
                     .build());
 
-            // Consultas
             consultaRepo.save(Consulta.builder()
                     .data(LocalDate.now().minusDays(60))
                     .horario(LocalTime.of(9, 0))
@@ -166,7 +163,6 @@ public class DataInitializer {
                     .pet(mia)
                     .build());
 
-            // Lembretes
             lembreteRepo.save(Lembrete.builder()
                     .titulo("Vacina Antirrábica — Thor")
                     .descricao("Renovação anual da vacina antirrábica. Agendar junto com V10.")
@@ -212,7 +208,6 @@ public class DataInitializer {
                     .pet(mia)
                     .build());
 
-            // Interações IA
             interacaoRepo.save(InteracaoIA.builder()
                     .pergunta("Quais vacinas o Thor precisa tomar esse ano?")
                     .resposta("Para Thor (Cachorro), é essencial manter o calendário vacinal em dia. " +

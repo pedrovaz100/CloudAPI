@@ -44,6 +44,7 @@ public class PetService {
         return toResponse(petRepository.save(pet));
     }
 
+    @Transactional(readOnly = true)
     public Page<PetResponse> listar(Long tutorId, String especie, Pageable pageable) {
         if (tutorId != null) {
             return petRepository.findByTutorId(tutorId, pageable).map(this::toResponse);
@@ -55,6 +56,7 @@ public class PetService {
     }
 
     @Cacheable(value = "pets", key = "#id")
+    @Transactional(readOnly = true)
     public PetResponse buscarPorId(Long id) {
         return toResponse(findById(id));
     }

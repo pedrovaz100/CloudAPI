@@ -20,10 +20,10 @@ public class InteracaoIA {
     @EqualsAndHashCode.Include
     private Long id;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(nullable = false, length = 4000)
     private String pergunta;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(nullable = false, length = 4000)
     private String resposta;
 
     @Column(nullable = false)

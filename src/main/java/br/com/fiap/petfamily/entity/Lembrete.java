@@ -23,7 +23,7 @@ public class Lembrete {
     @Column(nullable = false)
     private String titulo;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 4000)
     private String descricao;
 
     @Column(nullable = false)

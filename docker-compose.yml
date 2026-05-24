@@ -1,0 +1,66 @@
+
+version: '3.8'
+
+networks:
+  petfamily-network:
+    driver: bridge
+    name: petfamily-network
+
+volumes:
+  oracle_data:
+    name: oracle_data
+
+services:
+
+  oracle-db:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: oracle-db
+    restart: unless-stopped'
+    environment:
+      ORACLE_PASSWORD: Oracle123
+      APP_USER: APP_USER
+      APP_USER_PASSWORD: AppPassword123
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+    ports:
+      - "1521:1521"
+    networks:
+      - petfamily-network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 20
+      start_period: 180s
+
+  petfamily-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: petfamily-api:1.0.0
+    container_name: petfamily-api
+    restart: unless-stopped
+    depends_on:
+      oracle-db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle-db:1521/XEPDB1
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: oracle.jdbc.OracleDriver
+      SPRING_DATASOURCE_USERNAME: APP_USER
+      SPRING_DATASOURCE_PASSWORD: AppPassword123
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.OracleDialect
+      SPRING_JPA_SHOW_SQL: "false"
+      LOGGING_LEVEL_BR_COM_FIAP_PETFAMILY: INFO
+    ports:
+      - "8080:8080"
+    networks:
+      - petfamily-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s

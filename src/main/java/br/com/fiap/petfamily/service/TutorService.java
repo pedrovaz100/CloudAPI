@@ -34,6 +34,7 @@ public class TutorService {
         return toResponse(tutorRepository.save(tutor));
     }
 
+    @Transactional(readOnly = true)
     public Page<TutorResponse> listar(String nome, Pageable pageable) {
         if (nome != null && !nome.isBlank()) {
             return tutorRepository.findByNomeContainingIgnoreCase(nome, pageable).map(this::toResponse);
@@ -42,6 +43,7 @@ public class TutorService {
     }
 
     @Cacheable(value = "tutores", key = "#id")
+    @Transactional(readOnly = true)
     public TutorResponse buscarPorId(Long id) {
         return toResponse(findById(id));
     }

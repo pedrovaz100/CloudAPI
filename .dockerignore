@@ -1,0 +1,57 @@
+# ==============================================================
+# .dockerignore — Pet Family API
+# Exclui arquivos desnecessários do contexto de build Docker
+# ==============================================================
+
+# Maven build output
+target/
+*.jar
+*.war
+*.class
+
+# Maven local repo (não copiar para o container)
+.m2/
+
+# IDE — IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# IDE — Eclipse
+.classpath
+.project
+.settings/
+
+# IDE — VS Code
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Git
+.git/
+.gitignore
+
+# Documentação (não precisa no container)
+docs/
+README.md
+
+# Scripts de infra (não precisam no container)
+scripts/
+
+# Docker próprio
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Logs
+*.log
+logs/
+
+# Arquivos temporários
+*.tmp
+*.bak
+*.swp
